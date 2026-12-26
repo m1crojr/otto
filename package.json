@@ -1,0 +1,22 @@
+{
+  "name": "otto",
+  "productName": "Otto",
+  "version": "0.1.0",
+  "description": "Voice-driven desktop assistant for Windows, powered by your own Claude Code",
+  "author": "m1crojr",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js",
+    "setup": "node get-models.js",
+    "build": "electron-packager . Otto --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.ico --prune=true --ignore=\"(fake-claude|test|get-models).js$|^/docs|^/README.md\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

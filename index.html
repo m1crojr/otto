@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+<title>Otto</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-persona="office">
+<header>
+  <div class="id"><h1 id="name"></h1><p id="say" role="status"></p></div>
+  <div class="who" role="group" aria-label="Mode">
+    <button data-who="office"></button><button data-who="daily"></button>
+  </div>
+  <button data-act="widget" class="mini" title="Shrink to the floating widget">Widget</button>
+</header>
+
+<aside class="left">
+  <section>
+    <h2>This PC</h2>
+    <div class="big"><strong id="cpu">0%</strong><span>processor</span></div>
+    <svg class="spark" viewBox="0 0 59 40" preserveAspectRatio="none" aria-hidden="true"><path id="area"/><polyline id="line"/></svg>
+    <dl id="pc"></dl>
+  </section>
+  <section><h2>Quick starts</h2><div id="quick"></div></section>
+  <section><h2>Finished this week</h2><div id="week"></div></section>
+</aside>
+
+<main>
+  <div id="core" aria-hidden="true"><canvas></canvas></div>
+  <div id="log" role="log" aria-label="Conversation" tabindex="0"></div>
+</main>
+
+<aside class="right" id="board" tabindex="0" aria-label="Approvals and tasks"></aside>
+
+<footer>
+  <p id="replying" hidden></p>
+  <form><input name="t" aria-label="New task" maxlength="4000" autocomplete="off"><button class="go">Start task</button><button type="button" class="talk" data-act="voice"></button></form>
+  <button data-act="recap">What did I miss?</button>
+  <button data-act="folder">Open files</button>
+    <small>Uses your Claude plan. Your voice stays on this PC; only the words go to Claude. Searching the web and reading your connected apps happen on their own. Otto asks before changing files, sending or running programs.</small>
+</footer>
+<script src="logic.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
